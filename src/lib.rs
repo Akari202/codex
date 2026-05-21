@@ -361,6 +361,56 @@ mod test {
         )
     }
 
+    #[cfg(feature = "_test-unicode-conformance")]
+    fn get_valid_flag_sequences() -> HashSet<String> {
+        include_str!(concat!(env!("OUT_DIR"), "/emoji-sequences.txt"))
+            .lines()
+            .filter_map(|l| {
+                if l.contains("RGI_Emoji_Flag_Sequence") {
+                    l.split('#').next()
+                } else {
+                    None
+                }
+            })
+            .map(|line| {
+                line.split(';')
+                    .next()
+                    .unwrap()
+                    .split_whitespace()
+                    .map(|cp| {
+                        char::from_u32(u32::from_str_radix(cp, 0x10).unwrap()).unwrap()
+                    })
+                    .collect()
+            })
+            .collect()
+    }
+
+    #[cfg(feature = "_test-unicode-conformance")]
+    fn is_ri_flag_sequence(s: &str) -> bool {
+        let chars: Vec<char> = s.chars().collect();
+
+        chars.len() == 2 && chars.iter().all(|&c| matches!(c as u32, 0x1F1E6..=0x1F1FF))
+    }
+
+    #[cfg(feature = "_test-unicode-conformance")]
+    #[test]
+    fn test_flag_emojis() {
+        let valid_flags = get_valid_flag_sequences();
+        let mut count = 0;
+        assert!(
+            are_all_variants_valid(ROOT, |c| {
+                if is_ri_flag_sequence(c) {
+                    count += 1;
+                    valid_flags.contains(c)
+                } else {
+                    true
+                }
+            }),
+            "invalid regional indicator flag in `emoji` (see list above)",
+        );
+        assert!(count + 1 == valid_flags.len(), "not enough flags");
+    }
+
     /// Returns `false` if, and only if, the predicate returned `false` for at least one variant
     /// within the module.
     ///

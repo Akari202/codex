@@ -16,14 +16,19 @@ fn main() {
         const UNICODE_VERSION: &str = "17.0.0";
         unicode_data::download_file(
             UNICODE_VERSION,
-            "emoji/emoji-variation-sequences.txt",
+            "ucd/emoji/emoji-variation-sequences.txt",
             out_path.join("emoji-variation-sequences.txt"),
         );
         unicode_data::download_file(
             UNICODE_VERSION,
-            "StandardizedVariants.txt",
+            "ucd/StandardizedVariants.txt",
             out_path.join("StandardizedVariants.txt"),
-        )
+        );
+        unicode_data::download_file(
+            UNICODE_VERSION,
+            "emoji/emoji-sequences.txt",
+            out_path.join("emoji-sequences.txt"),
+        );
     }
 }
 
@@ -357,7 +362,7 @@ mod unicode_data {
             .is_ok_and(|text| text.starts_with(&marker))
         {
             let content = ureq::get(format!(
-                "https://www.unicode.org/Public/{unicode_version}/ucd/{source}"
+                "http://www.unicode.org/Public/{unicode_version}/{source}"
             ))
             .call()
             .unwrap()

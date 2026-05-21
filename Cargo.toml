@@ -24,6 +24,6 @@ chinese-number = { version = "0.7.7", default-features = false, features = ["num
 siphasher = "1.0.2"
 
 [build-dependencies]
-ureq = { version = "3.0.12", optional = true }
+ureq = { version = "3.0.12", optional = true, default-features= false }
 # Security fix. Can be removed again with a ureq update that transitively depends on at least this version.
 rustls-webpki = { version = "0.103.13", optional = true }

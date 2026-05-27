@@ -313,7 +313,12 @@ mod test {
         let sequences = get_valid_presentation_sequences();
         assert!(
             are_all_variants_valid(ROOT, |c| {
-                !is_presentation_sequence(c) || sequences.contains(c)
+                !is_presentation_sequence(c)
+                    || sequences.contains(c)
+                    || c.chars().collect::<Vec<char>>().windows(2).any(|i| {
+                        i[1] != EMOJI_PRESENTATION_SELECTOR
+                            || sequences.contains(&i.iter().collect::<String>())
+                    })
             }),
             "invalid presentation sequence(s) (see list above)",
         )

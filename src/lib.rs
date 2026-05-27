@@ -361,8 +361,11 @@ mod test {
         )
     }
 
+    /// Returns the set of reigonal indicator flags defined by Unicode.
+    ///
+    /// See: https://unicode.org/reports/tr51/#Flags
     #[cfg(feature = "_test-unicode-conformance")]
-    fn get_valid_flag_sequences() -> HashSet<String> {
+    fn get_valid_ri_flag_sequences() -> HashSet<String> {
         include_str!(concat!(env!("OUT_DIR"), "/emoji-sequences.txt"))
             .lines()
             .filter_map(|l| {
@@ -385,6 +388,7 @@ mod test {
             .collect()
     }
 
+    /// Tests whether a string is a reigonal indicator flag
     #[cfg(feature = "_test-unicode-conformance")]
     fn is_ri_flag_sequence(s: &str) -> bool {
         let chars: Vec<char> = s.chars().collect();
@@ -392,10 +396,11 @@ mod test {
         chars.len() == 2 && chars.iter().all(|&c| matches!(c as u32, 0x1F1E6..=0x1F1FF))
     }
 
+    /// Tests that no reigonal indicator flag is invalid
     #[cfg(feature = "_test-unicode-conformance")]
     #[test]
     fn test_flag_emojis() {
-        let valid_flags = get_valid_flag_sequences();
+        let valid_flags = get_valid_ri_flag_sequences();
         let mut count = 0;
         assert!(
             are_all_variants_valid(ROOT, |c| {

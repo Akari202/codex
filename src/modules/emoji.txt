@@ -609,6 +609,9 @@ flag
   .goal 🏁
   .golf ⛳\vs{emoji}
   .red 🚩
+  .trans 🏳️‍⚧️
+  .rainbow 🏳️‍🌈
+  .pirate 🏴‍☠️
 flags
   .jp.crossed 🎌
 flamingo 🦩

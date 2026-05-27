@@ -362,7 +362,7 @@ mod unicode_data {
             .is_ok_and(|text| text.starts_with(&marker))
         {
             let content = ureq::get(format!(
-                "http://www.unicode.org/Public/{unicode_version}/{source}"
+                "https://www.unicode.org/Public/{unicode_version}/{source}"
             ))
             .call()
             .unwrap()
